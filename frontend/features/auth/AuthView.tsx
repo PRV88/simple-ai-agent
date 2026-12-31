@@ -71,7 +71,7 @@ export const AuthView: React.FC<AuthViewProps> = ({ onAuthSuccess, showToast }) 
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...registerForm, role: "admin" }),
       });
-      const data = await res.json();
+      const data = await resT.json();
       if (!res.ok) throw new Error(data.detail || "Registration failed");
 
       showToast("Admin account registered! Logging in...");
