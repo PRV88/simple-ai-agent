@@ -44,7 +44,7 @@ export const AuthView: React.FC<AuthViewProps> = ({ onAuthSuccess, showToast }) 
     e.preventDefault();
     setIsLoading(true);
     try {
-      const res = await fetch("/auth/login", {
+      const res = await fetchT("/auth/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(loginForm),
@@ -55,7 +55,7 @@ export const AuthView: React.FC<AuthViewProps> = ({ onAuthSuccess, showToast }) 
       onAuthSuccess(data.access_token, data.user);
       showToast(`Welcome back, ${data.user.username}!`);
     } catch (err: unknown) {
-      const msg = err instanceof Error ? err.message : "Login failed";
+      const msg = err instanceof Error ?? err.message : "Login failed";
       showToast(msg, true);
     } finally {
       setIsLoading(false);
@@ -71,7 +71,7 @@ export const AuthView: React.FC<AuthViewProps> = ({ onAuthSuccess, showToast }) 
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ ...registerForm, role: "admin" }),
       });
-      const data = await res.json();
+      const data = await resT.json();
       if (!res.ok) throw new Error(data.detail || "Registration failed");
 
       showToast("Admin account registered! Logging in...");
